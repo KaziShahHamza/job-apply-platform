@@ -2,7 +2,7 @@
 
 Every change in this project follows **atomic Conventional Commits** on short-lived branches off `dev`, bundled into clear **Pull Requests**:
 
-- **Never commit directly to `main`** (except the one-time empty/root repo bootstrap establishing `main` & `dev` refs on GitHub).
+- **Never commit directly to `main`** (except the one-time root repo bootstrap establishing `main` & `dev` refs on GitHub).
 - **PR Ownership**: The **AI agent** creates branches, makes commits, pushes, and **opens every PR** via GitHub. **Only the repository owner reviews and merges PRs.**
 - **Status Legend**: `Pending` | `In Progress` | `PR Open` | `Done` — check off (`[x]`) each commit and PR as it completes.
 
@@ -16,16 +16,21 @@ Every change in this project follows **atomic Conventional Commits** on short-li
   - Action: Created initial root commit with `.gitignore` establishing `main` and `dev` locally & on `origin`. Direct commits to `main` are now permanently blocked.
 
 ### PR-01 — Platform Blueprint, CI/Security Workflows & Antigravity Plugins
-- [ ] **`PR-01`** · Status: `PR Open` · `docs/platform-blueprint` → `dev` *(Agent creates PR · Owner merges)*
+- [x] **`PR-01`** · Status: `Done` (Merged into `dev` via GitHub PR #1) · `docs/platform-blueprint` → `dev` *(Agent creates PR · Owner merges)*
   - [x] **`0.1`** · `Done` · `docs: add core architecture, database, design system, feature, and plan specs`
-    - Files: `README.md`, `AGENTS.md`, `PLAN.md`, `docs/*.md`, `figma/design/README.md`
-    - Verify: Markdown links & Mermaid diagrams valid
   - [x] **`0.2`** · `Done` · `chore(git): add local hooks, GitHub CI/security workflows, and PR template`
-    - Files: `.githooks/*`, `.github/workflows/*`, `.github/PULL_REQUEST_TEMPLATE.md`
-    - Verify: YAML valid + pre-commit hook blocks `main`
   - [x] **`0.3`** · `Done` · `chore(agents): add git-commit, quality-security, and design-ui workspace plugins`
-    - Files: `.agents/plugins/*`
-    - Verify: Valid `plugin.json` / `hooks.json` + hook script test passes
+
+### PR-01b — Master `userdata.md` Spec, App Tags & Hook Hardening
+- [ ] **`PR-01b`** · Status: `PR Open` · `docs/userdata-md-and-tags` → `dev` *(Agent creates PR · Owner merges)*
+  - [x] **`0.3a`** · `Done` · `docs(userdata): add master userdata.md spec, web-LLM prompt generator, and app tags`
+    - Files: `docs/USERDATA_MD_SPEC.md`, `README.md`, `PLAN.md`, `docs/DATABASE.md`, `docs/FEATURES_AND_UX.md`, `docs/PAGES_AND_TECH_MAP.md`, `docs/COMMIT_PLAN.md`
+  - [x] **`0.3b`** · `Done` · `fix(agents): invoke block-main-commit hook via python3 for reliability`
+    - Files: `.agents/plugins/git-commit-kit/hooks.json`
+
+### PR-01c — One-Time Blueprint Sync to `main` (Tag `v0.0.1-blueprint`)
+- [ ] **`PR-01c`** · Status: `PR Open` · `dev` → `main` *(Agent creates PR · Owner merges after PR-01b)*
+  - Syncs the full platform blueprint, docs, CI workflows, and workspace plugins onto `main` so the repository homepage is live before Phase 1 coding begins.
 
 ### PR-02 — Phase 1 Visual Designs (Figma PNGs)
 - [ ] **`PR-02`** · Status: `Pending` · `docs/figma-designs` → `dev` *(Agent creates PR · Owner merges)*
@@ -48,7 +53,7 @@ Every change in this project follows **atomic Conventional Commits** on short-li
 
 ### PR-04 — Milestone 1.1b: Supabase Phase 1 Schema & Auth/JWT Bridge
 - [ ] **`PR-04`** · Status: `Pending` · `feat/supabase-schema-auth` → `dev` *(Agent creates PR · Owner merges)*
-  - [ ] **`1.1.3`** · `Pending` · `feat(db): add Phase 1 schema migrations with strict RLS and Vault helpers`
+  - [ ] **`1.1.3`** · `Pending` · `feat(db): add Phase 1 schema migrations with strict RLS, tags, and Vault helpers`
     - Files: `supabase/migrations/0001_phase1_core.sql` (`profiles`, `user_llm_keys`, `llm_failover_logs`, `master_cvs`, `applications`, `tailored_documents`, `companies`)
     - Verify: RLS migration guard passes for every table
   - [ ] **`1.1.4`** · `Pending` · `feat(auth): integrate Supabase Auth in Next.js and JWT dependency in FastAPI`
@@ -70,15 +75,15 @@ Every change in this project follows **atomic Conventional Commits** on short-li
     - Files: `apps/api/services/drive_sync.py`, `apps/api/routes/drive.py`, Settings Connect UI
     - Verify: `pytest tests/test_drive_sync.py` + narrow scope check (`drive.file` only)
 
-### PR-06 — Milestone 1.3: Master CV Builder & Import
+### PR-06 — Milestone 1.3: Master `userdata.md` Importer & CV Builder
 - [ ] **`PR-06`** · Status: `Pending` · `feat/master-cv-builder` → `dev` *(Agent creates PR · Owner merges)*
-  - [ ] **`1.3.1`** · `Pending` · `feat(schema): define canonical structured CV JSON schemas in Zod and Pydantic`
-    - Files: `apps/web/src/lib/schemas/cv.ts`, `apps/api/schemas/cv.py`
-    - Verify: `tsc --noEmit && pytest tests/test_cv_schema.py`
-  - [ ] **`1.3.2`** · `Pending` · `feat(web): build zero-AI manual Master CV editor with section reordering`
+  - [ ] **`1.3.1`** · `Pending` · `feat(schema): define canonical structured CV JSON schemas and zero-AI userdata.md round-trip parser`
+    - Files: `apps/web/src/lib/schemas/cv.ts`, `apps/api/schemas/cv.py`, `apps/api/services/userdata_md_parser.py`
+    - Verify: `tsc --noEmit && pytest tests/test_userdata_md_parser.py`
+  - [ ] **`1.3.2`** · `Pending` · `feat(web): build userdata.md dropzone, web-LLM prompt copy card, Markdown/Form toggle editor, and CV tags`
     - Files: `apps/web/src/app/(app)/cv/*` (pure Tailwind, matching `figma/design/02-master-cv-*.png`)
     - Verify: Vitest + Light/Dark/System visual check
-  - [ ] **`1.3.3`** · `Pending` · `feat(cv-import): add PDF/DOCX text extraction, Drive photo upload, and opt-in AI parse`
+  - [ ] **`1.3.3`** · `Pending` · `feat(cv-import): add PDF/DOCX text extraction, Drive photo/userdata.md backup, and opt-in AI parse`
     - Files: `apps/api/services/cv_parser.py`, `apps/api/routes/cv.py`
     - Verify: `pytest tests/test_cv_parser.py` (Zero-AI + mocked AI)
 
@@ -112,9 +117,9 @@ Every change in this project follows **atomic Conventional Commits** on short-li
     - Files: `apps/web/src/app/(app)/editor/*` (pure Tailwind, matching `figma/design/04-cv-editor-*.png`), Drive save
     - Verify: Vitest + PDF/DOCX download without AI
 
-### PR-10 — Milestone 1.7: Application Tracker & Google Sheets Sync
+### PR-10 — Milestone 1.7: Tagged Application Tracker & Google Sheets Sync
 - [ ] **`PR-10`** · Status: `Pending` · `feat/application-tracker` → `dev` *(Agent creates PR · Owner merges)*
-  - [ ] **`1.7.1`** · `Pending` · `feat(web): build Table and Kanban application tracker with CSV export`
+  - [ ] **`1.7.1`** · `Pending` · `feat(web): build Table and Kanban application tracker with custom tags, filters, and CSV export`
     - Files: `apps/web/src/app/(app)/applications/*` (pure Tailwind, matching `figma/design/05-tracker-*.png`)
     - Verify: Vitest + RLS verification
   - [ ] **`1.7.2`** · `Pending` · `feat(drive): add one-click Google Sheets tracker sync endpoint and UI trigger`
@@ -126,7 +131,7 @@ Every change in this project follows **atomic Conventional Commits** on short-li
   - [ ] **`1.8.1`** · `Pending` · `test(e2e): add Playwright Zero-AI end-to-end smoke suite and theme checks`
     - Files: `apps/web/e2e/zero-ai-flow.spec.ts`
     - Verify: Playwright passes in Light & Dark modes with `ai_enabled=false`
-- [ ] **`PR-11b (Release)`** · Status: `Pending` · `release/v0.1.0` → `main` *(Agent creates PR · Owner merges)*
+- [ ] **`PR-11b (Release)`** · Status: `Pending` · `release/v0.1.0` → `main` *(Agent creates PR · Owner merges · Tag `v0.1.0`)*
   - [ ] **`1.8.2`** · `Pending` · `chore(release): prepare Phase 1 release v0.1.0`
     - Verify: Full `code-reviewer`, `security-auditor`, and `qa-tester` sign-off
 
@@ -142,10 +147,10 @@ Every change in this project follows **atomic Conventional Commits** on short-li
 ### PR-13 — 7-Day Job Fetcher, Demand Aggregator & Alerts
 - [ ] **`PR-13`** · Status: `Pending` · `feat/job-fetcher-alerts` → `dev` *(Agent creates PR · Owner merges)*
   - [ ] **`2.3`** · `Pending` · `feat(api): add 7-day ATS and public job API fetcher with skill/tool demand aggregator`
-  - [ ] **`2.4`** · `Pending` · `feat(alerts): add watched-company alerts, in-app notifications, and Resend email digests` (matching `figma/design/08-jobs-feed-*.png`)
+  - [ ] **`2.4`** · `Pending` · `feat(alerts): add tagged watched-company alerts, in-app notifications, and email digests` (matching `figma/design/08-jobs-feed-*.png`)
 
 ### PR-14 — Phase 2 Release `v0.2.0`
-- [ ] **`PR-14 (Release)`** · Status: `Pending` · `release/v0.2.0` → `main` *(Agent creates PR · Owner merges)*
+- [ ] **`PR-14 (Release)`** · Status: `Pending` · `release/v0.2.0` → `main` *(Agent creates PR · Owner merges · Tag `v0.2.0`)*
   - [ ] **`2.5`** · `Pending` · `test(phase2): add Phase 2 integration tests and release v0.2.0`
 
 ---
@@ -156,9 +161,9 @@ Every change in this project follows **atomic Conventional Commits** on short-li
 - [ ] **`PR-15`** · Status: `Pending` · `feat/prep-hub` → `dev` *(Agent creates PR · Owner merges)*
   - [ ] **`3.1`** · `Pending` · `feat(db): add Job Prep Hub schema and seeded Tech & Digital MCQ/Q&A bank`
   - [ ] **`3.2`** · `Pending` · `feat(web): build zero-AI timed MCQ quiz runner, instant grading, and weak-topic analytics` (matching `figma/design/09-prep-hub-*.png`)
-  - [ ] **`3.3`** · `Pending` · `feat(web): build Interview Q&A flashcard library with bookmarks and mastery tracking`
+  - [ ] **`3.3`** · `Pending` · `feat(web): build tagged Interview Q&A flashcard library with bookmarks and mastery tracking`
   - [ ] **`3.4`** · `Pending` · `feat(ai): add opt-in JD-custom quiz generator and AI written-answer grader`
 
 ### PR-16 — Phase 3 Release `v0.3.0`
-- [ ] **`PR-16 (Release)`** · Status: `Pending` · `release/v0.3.0` → `main` *(Agent creates PR · Owner merges)*
+- [ ] **`PR-16 (Release)`** · Status: `Pending` · `release/v0.3.0` → `main` *(Agent creates PR · Owner merges · Tag `v0.3.0`)*
   - [ ] **`3.5`** · `Pending` · `test(phase3): add Phase 3 E2E tests and release v0.3.0`
