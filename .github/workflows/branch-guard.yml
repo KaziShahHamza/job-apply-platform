@@ -1,0 +1,33 @@
+name: Branch & Conventional PR Guard
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+    branches: [dev, main]
+
+jobs:
+  guard:
+    name: Enforce Gitflow-Lite & Conventional PR Title
+    runs-on: ubuntu-latest
+    steps:
+      - name: Block non-release branches from targeting main
+        if: github.base_ref == 'main'
+        run: |
+          HEAD_REF="${{ github.head_ref }}"
+          if [[ "$HEAD_REF" != "dev" && "$HEAD_REF" != release/* && "$HEAD_REF" != hotfix/* ]]; then
+            echo "ERROR: Only 'dev', 'release/*', or 'hotfix/*' branches may merge into 'main'."
+            echo "Current source branch: '$HEAD_REF'. Please target 'dev' instead."
+            exit 1
+          fi
+
+      - name: Validate Conventional PR Title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          PATTERN='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore)(\([a-z0-9._/-]+\))?!?: .{3,100}$'
+          if ! [[ "$PR_TITLE" =~ $PATTERN ]]; then
+            echo "ERROR: PR title must follow Conventional Commits."
+            echo "Received: $PR_TITLE"
+            echo "Example: feat(api): add multi-provider BYOK failover router"
+            exit 1
+          fi

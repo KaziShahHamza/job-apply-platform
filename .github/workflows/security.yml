@@ -1,0 +1,74 @@
+name: Security — Secrets, SAST, Dependencies & RLS Guard
+
+on:
+  pull_request:
+    branches: [dev, main]
+  push:
+    branches: [dev, main]
+  schedule:
+    - cron: "0 6 * * 1" # Weekly Monday security scan
+
+permissions:
+  contents: read
+
+jobs:
+  secret-scan:
+    name: Secret Scan (Gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  rls-migration-guard:
+    name: Supabase RLS Migration Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify every CREATE TABLE migration enables RLS
+        run: |
+          python3 - <<'PY'
+          import glob, re, sys
+          failed = False
+          for path in sorted(glob.glob("supabase/migrations/*.sql")):
+              sql = open(path, encoding="utf-8").read()
+              tables = re.findall(r"CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?(?:public\.)?([a-zA-Z0-9_]+)", sql, re.I)
+              for tbl in tables:
+                  if not re.search(rf"ALTER\s+TABLE\s+(?:public\.)?{re.escape(tbl)}\s+ENABLE\s+ROW\s+LEVEL\s+SECURITY", sql, re.I):
+                      print(f"ERROR: Table '{tbl}' in {path} is missing ENABLE ROW LEVEL SECURITY.")
+                      failed = True
+          if failed:
+              sys.exit(1)
+          print("RLS migration check passed.")
+          PY
+
+  python-security:
+    name: Python SAST (Bandit) & Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Bandit & pip-audit
+        run: |
+          if [ -f "apps/api/pyproject.toml" ]; then
+            python -m pip install --upgrade pip bandit pip-audit
+            bandit -r apps/api -x apps/api/tests -ll
+            pip-audit -r apps/api/requirements.txt 2>/dev/null || true
+          else
+            echo "apps/api not scaffolded yet — skipping."
+          fi
+
+  node-security:
+    name: Node Dependency Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run npm audit
+        run: |
+          if [ -f "apps/web/package-lock.json" ]; then
+            cd apps/web && npm audit --audit-level=high
+          else
+            echo "apps/web not scaffolded yet — skipping."
+          fi
