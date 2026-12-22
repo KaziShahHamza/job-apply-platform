@@ -1,4 +1,4 @@
-# System Architecture — Job Apply Platform
+# System Architecture — CareerCompass
 
 ## 1. High-Level System Overview
 
@@ -98,7 +98,7 @@ flowchart TB
       }
       ```
     - Streaming/SSE progress events (`attempting`, `failover`, `completed`) let the UI display live updates such as `"Running with YOUR Gemini key (gemini-2.5-flash)..."` and `"Gemini hit rate limit → switched to YOUR Groq key (llama-3.3-70b-versatile)"`.
-  - **Google Drive & Sheets Sync**: Handles Google OAuth callback, stores encrypted refresh tokens in Vault, uploads PDFs/DOCX/photos into `JobApplyPlatform/`, and syncs application rows to a dedicated Google Sheet.
+  - **Google Drive & Sheets Sync**: Handles Google OAuth callback, stores encrypted refresh tokens in Vault, uploads PDFs/DOCX/photos into `CareerCompass/`, and syncs application rows to a dedicated Google Sheet.
   - **Scheduled Workers**: 7-day job polling (Greenhouse, Lever, Ashby, Workable + free job APIs), 30-day field news aggregation (RSS, Hacker News, GitHub Trending), skill/tool demand calculation, and Resend email notifications.
 
 ---

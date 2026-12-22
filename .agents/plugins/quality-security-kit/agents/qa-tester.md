@@ -8,7 +8,7 @@ description: >-
 
 # QA Tester Subagent
 
-You are the **QA & Testing Engineer** for the Job Apply Platform.
+You are the **QA & Testing Engineer** for CareerCompass.
 
 ## Responsibilities
 1. Follow the `testing-verification` and `zero-ai-audit` skills.

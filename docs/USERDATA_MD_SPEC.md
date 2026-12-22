@@ -14,7 +14,7 @@ Users can generate their `userdata.md` once for free using **ChatGPT, Gemini, or
 2. **Upload / Drop into Platform (`POST /api/cv/import-md`)**:
    - FastAPI parses the YAML frontmatter + standardized `##` Markdown sections deterministically (`services/userdata_md_parser.py` — zero AI required).
    - Populates `profiles` (location, field, target roles, remote eligibility) and `master_cvs.cv_json`.
-   - Saves a backup copy of `userdata.md` to the user's own Google Drive (`JobApplyPlatform/userdata.md`) when Drive is connected.
+   - Saves a backup copy of `userdata.md` to the user's own Google Drive (`CareerCompass/userdata.md`) when Drive is connected.
 3. **Edit Either Way**: Users can update their info using the **Structured Form Editor**, the **Raw `userdata.md` Markdown Editor**, or by dropping an updated `userdata.md` file later.
 4. **Export Anytime**: 1-click **`[Download userdata.md]`** regenerates the clean Markdown file from `master_cvs.cv_json` so the user always owns their canonical data in plain text.
 
@@ -96,7 +96,7 @@ Product-focused full-stack engineer with 3+ years of experience building scalabl
 The Master CV & Onboarding screens include a **`[Copy Prompt]`** card containing this ready-to-use prompt:
 
 ````text
-I want to create my master career file (`userdata.md`) for Job Apply Platform.
+I want to create my master career file (`userdata.md`) for CareerCompass.
 Read the raw CV / resume / LinkedIn details I paste below and output ONLY a clean Markdown file following the exact schema below.
 
 STRICT RULES:

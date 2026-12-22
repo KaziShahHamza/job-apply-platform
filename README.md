@@ -1,4 +1,4 @@
-# Job Apply Platform
+# CareerCompass
 
 An open, privacy-first, **Zero-AI-First** career & job application platform that helps candidates tailor CVs, research companies, track applications, discover local & remote opportunities, stay current on industry trends, and prepare for interviews — while keeping personal files in **their own Google Drive** and letting them **Bring Their Own LLM API Keys (BYOK)** with automatic multi-provider failover only when they want AI assistance.
 

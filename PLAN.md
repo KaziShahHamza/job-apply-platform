@@ -1,4 +1,4 @@
-# Implementation Plan — Job Apply Platform
+# Implementation Plan — CareerCompass
 
 This roadmap breaks development into **3 focused phases**, prioritizing a rock-solid **Zero-AI-First** core in Phase 1 before layering market intelligence, automated job fetching, and interview preparation.
 
@@ -33,7 +33,7 @@ Before writing Phase 1 application code:
    - **Multi-LLM Priority Chain Manager (BYOK)**: Add multiple provider keys (Gemini, OpenAI, Anthropic, Groq, OpenRouter), drag-and-drop priority ranking (`#1 → #2 → #3`), enable/disable per key, `[Test Connection]`, and live cooldown status.
    - FastAPI `services/llm_router.py`: iterates keys by `priority_order`, skips keys in cooldown, fails over on `429` / `402` / `5xx`, and returns `ai_meta` (`provider`, `model`, `key_label`, `is_user_api: true`, `failover_events[]`).
    - **Global User-API Attribution & Active-Model Indicator**: Reusable `<AiDisclaimerBanner />`, `<AiActionButton />`, and `<AiLiveModelStatus />`.
-   - **Optional 1-Click Google Drive Connection**: OAuth flow requesting `drive.file` + `spreadsheets`, creating `JobApplyPlatform/` folder in the user's Drive and saving encrypted refresh token.
+   - **Optional 1-Click Google Drive Connection**: OAuth flow requesting `drive.file` + `spreadsheets`, creating `CareerCompass/` folder in the user's Drive and saving encrypted refresh token.
 
 3. **1.3 Master `userdata.md` Importer & CV Builder (Zero-AI + Optional AI Import)**
    - **Recommended `userdata.md` Master File Flow** (see [`docs/USERDATA_MD_SPEC.md`](./docs/USERDATA_MD_SPEC.md)):

@@ -1,4 +1,4 @@
-# Features & UX Specification — Job Apply Platform
+# Features & UX Specification — CareerCompass
 
 This document details every user-facing page, workflow, manual action button, custom tags, `userdata.md` onboarding, and how the **Zero-AI-First** experience pairs with **Opt-In BYOK AI**.
 
@@ -94,7 +94,7 @@ Nothing else executes until the user clicks a button:
 
 - **Left Pane (Structured Editor)**: Collapsible sections, drag-and-drop bullets, JD keyword coverage checklist, and Cover Letter/Email tabs.
 - **Right Pane (Live LaTeX-Style Preview)**: Real-time printable white A4 sheet (stays crisp white even in Dark Mode) + template picker (`Classic LaTeX`, `Modern Clean`, `Compact Tech`).
-- **Export Bar**: `[Download PDF]` (**Typst**), `[Download DOCX]` (**`python-docx`**), `[Save to Google Drive]` (`JobApplyPlatform/{Company} - {Role}/`).
+- **Export Bar**: `[Download PDF]` (**Typst**), `[Download DOCX]` (**`python-docx`**), `[Save to Google Drive]` (`CareerCompass/{Company} - {Role}/`).
 
 ---
 

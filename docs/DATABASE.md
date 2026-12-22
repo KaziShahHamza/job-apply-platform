@@ -1,4 +1,4 @@
-# Database Design — Job Apply Platform
+# Database Design — CareerCompass
 
 All persistent structured data lives in **Supabase PostgreSQL** with strict **Row-Level Security (RLS)** on user-owned tables and **Supabase Vault** for encrypted secrets.
 
