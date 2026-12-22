@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "./scripts/block-main-commit.sh",
+            "command": "python3 ./scripts/block-main-commit.sh",
             "timeout": 5
           }
         ]
