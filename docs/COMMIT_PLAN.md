@@ -20,7 +20,7 @@ Every change in this project follows **atomic Conventional Commits** on short-li
   - [x] **`0.1`** · `Done` · `docs: add core architecture, database, design system, feature, and plan specs`
     - Files: `README.md`, `AGENTS.md`, `PLAN.md`, `docs/*.md`, `figma/design/README.md`
     - Verify: Markdown links & Mermaid diagrams valid
-  - [ ] **`0.2`** · `Pending` · `chore(git): add local hooks, GitHub CI/security workflows, and PR template`
+  - [x] **`0.2`** · `Done` · `chore(git): add local hooks, GitHub CI/security workflows, and PR template`
     - Files: `.githooks/*`, `.github/workflows/*`, `.github/PULL_REQUEST_TEMPLATE.md`
     - Verify: YAML valid + pre-commit hook blocks `main`
   - [ ] **`0.3`** · `Pending` · `chore(agents): add git-commit, quality-security, and design-ui workspace plugins`

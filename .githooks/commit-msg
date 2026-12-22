@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+COMMIT_MSG_FILE="$1"
+FIRST_LINE="$(head -n 1 "$COMMIT_MSG_FILE")"
+
+# Allow merge & revert commits automatically
+if [[ "$FIRST_LINE" =~ ^(Merge|Revert)\  ]]; then
+  exit 0
+fi
+
+# Enforce Conventional Commits: type(optional-scope): description
+PATTERN='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore)(\([a-z0-9._/-]+\))?!?: .{3,100}$'
+if ! [[ "$FIRST_LINE" =~ $PATTERN ]]; then
+  echo "ERROR: Commit message does not follow Conventional Commits."
+  echo "Received: $FIRST_LINE"
+  echo "Expected: <type>(<scope>): <short description>"
+  echo "Types: feat, fix, docs, style, refactor, perf, test, build, ci, chore"
+  echo "Example: feat(api): add multi-provider BYOK LLM failover router"
+  exit 1
+fi
