@@ -1,0 +1,11 @@
+{
+  "name": "quality-security-kit",
+  "displayName": "Quality, Security & Zero-AI Audit Kit",
+  "version": "1.0.0",
+  "description": "Provides structured code review, security auditing (RLS, Vault BYOK, Typst, SSRF, Google Drive scopes), testing verification, and Zero-AI-First compliance skills and subagents.",
+  "suggestedPrompts": [
+    "Run a full code review and security audit on the current branch diff",
+    "Audit this feature for Zero-AI-First compliance and active-model attribution",
+    "Verify all backend pytest, frontend Vitest, and Zero-AI Playwright smoke tests"
+  ]
+}

@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+CURRENT_BRANCH="$(git symbolic-ref --short HEAD 2>/dev/null || echo "")"
+
+if [[ "$CURRENT_BRANCH" == "main" || "$CURRENT_BRANCH" == "master" ]]; then
+  echo "ERROR: Direct commits to '${CURRENT_BRANCH}' are strictly forbidden."
+  echo "Create or switch to a feature/docs/fix branch off 'dev' first:"
+  echo "  git checkout -b feat/<short-description>"
+  exit 1
+fi
+
+# Block accidental staging of common secret files
+STAGED_SECRETS="$(git diff --cached --name-only | grep -E '(^|/)\.env($|\.(local|production|development)$)|\.(pem|key|p12)$|service[-_]?account.*\.json$' || true)"
+if [[ -n "$STAGED_SECRETS" ]]; then
+  echo "ERROR: Potential secret file staged for commit:"
+  echo "$STAGED_SECRETS"
+  echo "Remove it with: git reset HEAD <file>"
+  exit 1
+fi
