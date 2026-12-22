@@ -1,4 +1,4 @@
-# Implementation Plan — Job Apply Platform
+# Implementation Plan — CareerCompass
 
 This roadmap breaks development into **3 focused phases**, prioritizing a rock-solid **Zero-AI-First** core in Phase 1 before layering market intelligence, automated job fetching, and interview preparation.
 
@@ -33,7 +33,7 @@ Before writing Phase 1 application code:
    - **Multi-LLM Priority Chain Manager (BYOK)**: Add multiple provider keys (Gemini, OpenAI, Anthropic, Groq, OpenRouter), drag-and-drop priority ranking (`#1 → #2 → #3`), enable/disable per key, `[Test Connection]`, and live cooldown status.
    - FastAPI `services/llm_router.py`: iterates keys by `priority_order`, skips keys in cooldown, fails over on `429` / `402` / `5xx`, and returns `ai_meta` (`provider`, `model`, `key_label`, `is_user_api: true`, `failover_events[]`).
    - **Global User-API Attribution & Active-Model Indicator**: Reusable `<AiDisclaimerBanner />`, `<AiActionButton />`, and `<AiLiveModelStatus />`.
-   - **Optional 1-Click Google Drive Connection**: OAuth flow requesting `drive.file` + `spreadsheets`, creating `JobApplyPlatform/` folder in the user's Drive and saving encrypted refresh token.
+   - **Optional 1-Click Google Drive Connection**: OAuth flow requesting `drive.file` + `spreadsheets`, creating `CareerCompass/` folder in the user's Drive and saving encrypted refresh token.
 
 3. **1.3 Master `userdata.md` Importer & CV Builder (Zero-AI + Optional AI Import)**
    - **Recommended `userdata.md` Master File Flow** (see [`docs/USERDATA_MD_SPEC.md`](./docs/USERDATA_MD_SPEC.md)):
@@ -65,11 +65,16 @@ Before writing Phase 1 application code:
 
 ---
 
-## Phase 2: Market & Career Hub + 7-Day Job Fetcher & Company Alerts
+## Phase 2: Market & Career Hub, Higher Studies Pathways + 7-Day Job Fetcher & Company Alerts
 
 1. **2.1 Market & Career Hub**: Local & Remote Top Companies (BD/IN/PK + Global Remote), Local & Remote Job Platforms (with country/visa/remote eligibility tags), In-Demand Roles + Current Tools & Skills (30-day frequency counts), **5-Year Field Outlook**, and **Last-30-Days Field News Feed**.
-2. **2.2 7-Day Job Fetcher & Favorite Company Monitor**: Scheduled polling of Greenhouse/Lever/Ashby/Workable + free job APIs/RSS (last 7 days), automatic skill/tool/region tagging, and custom tags on watched companies.
-3. **2.3 Matching Alerts & Notification Digests**: Zero-AI matching (optional BYOK scoring toggle) + in-app bell + Resend/AWS SES daily digests + 1-click `[Open in JD Studio]`.
+2. **2.2 Next Career Step, Local Govt/Bank/MNC & Higher Studies Explorer (`/pathways` — Strictly Zero-AI Functional Only)**:
+   - Deterministic, non-AI post-graduation roadmap filtered by the user's country, field, skills, and certifications.
+   - **Local Govt, Bank, Local Enterprise & MNC Pathways**: Aligned lists of government positions/cadres/sections, public & private bank roles, and local enterprise/MNC graduate tracks — detailing **where, when, and how to apply** with official recruitment portal links.
+   - **Local & Abroad Higher Studies (Masters & PhD)**: Curated countries showing international-student trend indicators (`Becoming Easier`, `Welcoming`, `Competitive`, `Tightening`), approximate tuition & monthly living cost ranges, common scholarships (DAAD, Erasmus Mundus, MEXT, Fulbright, etc.), and sample universities with official URLs.
+   - Always displays a prominent **"Informational Guide Only — not 100% accurate; please research & verify circulars, dates, and rules manually on official portals"** disclaimer banner.
+3. **2.3 7-Day Job Fetcher & Favorite Company Monitor**: Scheduled polling of Greenhouse/Lever/Ashby/Workable + free job APIs/RSS (last 7 days), automatic skill/tool/region tagging, and custom tags on watched companies.
+4. **2.4 Matching Alerts & Notification Digests**: Zero-AI matching (optional BYOK scoring toggle) + in-app bell + Resend/AWS SES daily digests + 1-click `[Open in JD Studio]`.
 
 ---
 

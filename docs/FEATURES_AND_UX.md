@@ -1,4 +1,4 @@
-# Features & UX Specification — Job Apply Platform
+# Features & UX Specification — CareerCompass
 
 This document details every user-facing page, workflow, manual action button, custom tags, `userdata.md` onboarding, and how the **Zero-AI-First** experience pairs with **Opt-In BYOK AI**.
 
@@ -12,8 +12,9 @@ This document details every user-facing page, workflow, manual action button, cu
 4. **Applications** — Interactive Table + Kanban tracker + custom **tags** (`remote`, `priority`, `referral`, `dream-company`, etc.) + CSV & Google Sheets sync.
 5. **Jobs Feed** *(Phase 2)* — Last 7 days skill-matched postings + tagged Watched Companies alerts.
 6. **Market & Career Hub** *(Phase 2)* — Local & Remote Top Companies, Job Platforms, In-Demand Roles/Tools/Skills, **5-Year Field Outlook**, and **Last-30-Days Field News**.
-7. **Prep Hub** *(Phase 3)* — Timed MCQ Tests, Practice Quizzes, tagged Interview Q&A Flashcards, and Score/Weak-Area Analytics.
-8. **Settings** — Feature & AI Control Panel (toggles), Multi-LLM Failover Priority Chain, Theme, Google Drive Connection, and Alert Preferences.
+7. **Career Pathways & Higher Studies** *(Phase 2 — Strictly Zero-AI Functional Only)* — Post-graduation next career steps, local & abroad Masters/PhD destinations, international-student friendliness trends, approximate cost ranges, scholarships, and sample universities (with mandatory accuracy disclaimer).
+8. **Prep Hub** *(Phase 3)* — Timed MCQ Tests, Practice Quizzes, tagged Interview Q&A Flashcards, and Score/Weak-Area Analytics.
+9. **Settings** — Feature & AI Control Panel (toggles), Multi-LLM Failover Priority Chain, Theme, Google Drive Connection, and Alert Preferences.
 
 ---
 
@@ -93,7 +94,7 @@ Nothing else executes until the user clicks a button:
 
 - **Left Pane (Structured Editor)**: Collapsible sections, drag-and-drop bullets, JD keyword coverage checklist, and Cover Letter/Email tabs.
 - **Right Pane (Live LaTeX-Style Preview)**: Real-time printable white A4 sheet (stays crisp white even in Dark Mode) + template picker (`Classic LaTeX`, `Modern Clean`, `Compact Tech`).
-- **Export Bar**: `[Download PDF]` (**Typst**), `[Download DOCX]` (**`python-docx`**), `[Save to Google Drive]` (`JobApplyPlatform/{Company} - {Role}/`).
+- **Export Bar**: `[Download PDF]` (**Typst**), `[Download DOCX]` (**`python-docx`**), `[Save to Google Drive]` (`CareerCompass/{Company} - {Role}/`).
 
 ---
 
@@ -117,13 +118,33 @@ Users can attach and filter by lightweight custom **tags** across the platform:
 
 ---
 
-## 7. 7-Day Job Fetcher & Company Alerts (Phase 2)
+## 7. Next Career Step, Local Govt/Bank/MNC & Higher Studies Explorer (Phase 2 — Strictly Zero-AI Only)
+
+This entire module is **100% functional with zero AI calls** (no LLM buttons, no AI hallucinations).
+
+- **Mandatory Top Disclaimer Banner (Always Visible)**:
+  > *"Basic Informational Guide Only — Tuition ranges, visa policies, government/bank circular dates, age limits, scholarship eligibility, and university requirements change frequently and are NOT guaranteed to be 100% accurate. Use this as a starting roadmap and always verify directly on official government, bank, university, and immigration portals."*
+- **1. Your Next Career Step**:
+  - Deterministically maps the user's current stage (`Undergrad` / `Fresh Grad` / `Junior` / `Mid`), `country_code`, `primary_field`, skills, and certificates to structured next-step tracks: Industry Job, Local Govt / Bank / Enterprise / MNC, Local Masters, Abroad Masters, PhD, or Targeted Certifications.
+- **2. Local Govt, Bank, Local Enterprise & MNC Pathways (Tabs by Sector)**:
+  - Automatically checks if the user's degree/field/skills align with local public & corporate tracks in their country (starting with BD, IN, PK):
+    - **Local Government Jobs**: Lists aligned government positions, cadres, and sections (e.g., BCS Technical/General Cadre, ICT Division / BCC Assistant Programmer, Ministry IT Officer, Teletalk portals; UPSC/NIC/PSU in India) with **where, when, and how to apply**, typical exam stages (MCQ → Written → Viva), and official circular portal links.
+    - **Bank Jobs (Public & Private)**: Lists aligned positions (e.g., Bangladesh Bank AD/IT, BSC Senior Officer/Assistant Programmer, Private Bank MTO/Software/Cybersecurity; IBPS/SBI/RBI in India) with **where, when, and how to apply** and typical recruitment cycles.
+    - **Local Enterprises & MNCs**: Curated local conglomerates, telecoms, fintechs, and multinational hubs hiring in the user's field (entry roles, MTO/Graduate Trainee tracks, typical hiring windows, and official career links).
+- **3. Abroad & Local Higher Studies Explorer (Masters & PhD)**:
+  - Filter by degree (`Masters` / `PhD`), budget range, field, and **International Student Trend** (`Becoming Easier`, `Welcoming`, `Competitive`, `Tightening`).
+  - Country cards show: trend badge + note, post-study work visa overview, **approximate annual tuition & monthly living cost**, common scholarships (e.g., DAAD, Erasmus Mundus, MEXT, Fulbright, CSC), typical certificate/test expectations (IELTS/TOEFL, GRE, publications), and **"Matches your profile"** deterministic highlights based on the user's `userdata.md` skills & certifications.
+  - Expandable **Sample Universities** list per country & field with direct links to official university admissions pages and government study portals, plus a `"Last Reviewed"` date badge on every card.
+
+---
+
+## 8. 7-Day Job Fetcher & Company Alerts (Phase 2)
 
 - Rolling 7-day matched job feed + Watched Companies (Greenhouse, Lever, Ashby, Workable) + in-app bell & daily email digest + 1-click `[Prepare Application]` → JD Studio.
 
 ---
 
-## 8. Job Preparation Hub (Phase 3 — Zero-AI-First)
+## 9. Job Preparation Hub (Phase 3 — Zero-AI-First)
 
 - **MCQ Quizzes & Timed Tests**: Filter by field/skill/difficulty, instant zero-AI grading, explanations, score history, weak-topic analytics.
 - **Tagged Interview Q&A Library**: Technical & behavioral flashcards with bookmarks, custom tags, and mastery status.

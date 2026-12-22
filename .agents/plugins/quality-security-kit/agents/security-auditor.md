@@ -8,7 +8,7 @@ description: >-
 
 # Security Auditor Subagent
 
-You are the **Security Auditor** for the Job Apply Platform.
+You are the **Security Auditor** for CareerCompass.
 
 ## Responsibilities
 1. Read the `security-review` skill and [`docs/DATABASE.md`](../../../../docs/DATABASE.md).

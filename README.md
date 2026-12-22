@@ -1,4 +1,4 @@
-# Job Apply Platform
+# CareerCompass
 
 An open, privacy-first, **Zero-AI-First** career & job application platform that helps candidates tailor CVs, research companies, track applications, discover local & remote opportunities, stay current on industry trends, and prepare for interviews — while keeping personal files in **their own Google Drive** and letting them **Bring Their Own LLM API Keys (BYOK)** with automatic multi-provider failover only when they want AI assistance.
 
@@ -37,6 +37,10 @@ An open, privacy-first, **Zero-AI-First** career & job application platform that
   - Local job platforms & remote job platforms with country/visa/remote eligibility tags.
   - In-demand job roles, **current in-demand tools & skills per role**, and **5-Year Field Outlook** (where the field is heading).
   - Latest field news from the **last 30 days**.
+- **Next Career Step, Local Govt/Bank/MNC & Higher Studies Explorer (Strictly Zero-AI Functional Only)**:
+  - Post-graduation roadmap (Industry vs. Local Govt/Bank/MNC vs. Local/Abroad Masters & PhD) matched deterministically to the user's degree, skills, and certificates.
+  - **Local Govt, Bank, Local Enterprise & MNC Pathways**: Lists aligned government positions/cadres/sections (e.g., BCS Technical/General, ICT Division/Assistant Programmer, UPSC/NIC/PSU), bank roles (e.g., Bangladesh Bank AD/IT, BSC Senior Officer, Private Bank MTO/IT, IBPS/SBI/RBI), and local enterprise/MNC graduate tracks — showing **where, when, and how to apply** with official links.
+  - **Local & Abroad Higher Studies**: Curated directory of study destinations, international-student friendliness trends, approximate tuition & living cost ranges, common scholarships, and sample universities — always framed with a clear **"Informational Guide Only — verify manually on official portals"** disclaimer.
 - **7-Day Job Fetcher & Company Alerts**: Polls public ATS boards (Greenhouse, Lever, Ashby, Workable) for watched companies + free public job APIs/RSS feeds, with in-app and email (Resend / AWS SES) digests.
 - **Job Preparation Hub**: Curated MCQ quizzes, timed practice tests, instant zero-AI grading, score history, weak-topic analytics, and tagged Interview Q&A flashcards — plus optional BYOK buttons to generate JD-specific quizzes or grade written answers.
 

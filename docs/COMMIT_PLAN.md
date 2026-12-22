@@ -22,15 +22,18 @@ Every change in this project follows **atomic Conventional Commits** on short-li
   - [x] **`0.3`** · `Done` · `chore(agents): add git-commit, quality-security, and design-ui workspace plugins`
 
 ### PR-01b — Master `userdata.md` Spec, App Tags & Hook Hardening
-- [ ] **`PR-01b`** · Status: `PR Open` · `docs/userdata-md-and-tags` → `dev` *(Agent creates PR · Owner merges)*
+- [x] **`PR-01b`** · Status: `Done` (Merged into `dev` via GitHub PR #2) · `docs/userdata-md-and-tags` → `dev` *(Agent creates PR · Owner merges)*
   - [x] **`0.3a`** · `Done` · `docs(userdata): add master userdata.md spec, web-LLM prompt generator, and app tags`
-    - Files: `docs/USERDATA_MD_SPEC.md`, `README.md`, `PLAN.md`, `docs/DATABASE.md`, `docs/FEATURES_AND_UX.md`, `docs/PAGES_AND_TECH_MAP.md`, `docs/COMMIT_PLAN.md`
   - [x] **`0.3b`** · `Done` · `fix(agents): invoke block-main-commit hook via python3 for reliability`
-    - Files: `.agents/plugins/git-commit-kit/hooks.json`
 
-### PR-01c — One-Time Blueprint Sync to `main` (Tag `v0.0.1-blueprint`)
-- [ ] **`PR-01c`** · Status: `PR Open` · `dev` → `main` *(Agent creates PR · Owner merges after PR-01b)*
-  - Syncs the full platform blueprint, docs, CI workflows, and workspace plugins onto `main` so the repository homepage is live before Phase 1 coding begins.
+### PR-01c — One-Time Blueprint Sync to `main`
+- [x] **`PR-01c`** · Status: `Done` (Merged into `main` via GitHub PR #3) · `dev` → `main` *(Agent creates PR · Owner merges)*
+
+### PR-01d — CareerCompass Branding, Next Career Step, Local Govt/Bank/MNC & Higher Studies Spec
+- [ ] **`PR-01d`** · Status: `PR Open` · `docs/higher-studies-next-steps` → `dev` *(Agent creates PR · Owner merges)*
+  - [x] **`0.3c`** · `Done` · `docs(pathways): add zero-AI next career step and higher studies explorer specs`
+  - [x] **`0.3d`** · `Done` · `docs(brand): name the platform CareerCompass across docs and workspace agents`
+  - [x] **`0.3e`** · `Done` · `docs(pathways): add zero-AI local govt, bank, enterprise, and MNC job pathways`
 
 ### PR-02 — Phase 1 Visual Designs (Figma PNGs)
 - [ ] **`PR-02`** · Status: `Pending` · `docs/figma-designs` → `dev` *(Agent creates PR · Owner merges)*
@@ -139,10 +142,10 @@ Every change in this project follows **atomic Conventional Commits** on short-li
 
 ## Phase 2 — Market & Career Hub + 7-Day Job Fetcher & Alerts
 
-### PR-12 — Market Hub Schema, Seeds & Pure Tailwind UI
+### PR-12 — Market Hub, Higher Studies Pathways Schema, Seeds & Pure Tailwind UI
 - [ ] **`PR-12`** · Status: `Pending` · `feat/market-hub` → `dev` *(Agent creates PR · Owner merges)*
-  - [ ] **`2.1`** · `Pending` · `feat(db): add Phase 2 market, company directory, role tools, 5-year outlook, and news migrations`
-  - [ ] **`2.2`** · `Pending` · `feat(web): build Market & Career Hub (local/remote companies, platforms, role tools, 5-year outlook, 30d news)` (matching `figma/design/07-market-hub-*.png`)
+  - [ ] **`2.1`** · `Pending` · `feat(db): add Phase 2 market, company directory, role tools, 5-year outlook, higher studies, and news migrations`
+  - [ ] **`2.2`** · `Pending` · `feat(web): build Market & Career Hub and zero-AI Higher Studies Pathways explorer` (matching `figma/design/07-market-hub-*.png` & `10-pathways-*.png`)
 
 ### PR-13 — 7-Day Job Fetcher, Demand Aggregator & Alerts
 - [ ] **`PR-13`** · Status: `Pending` · `feat/job-fetcher-alerts` → `dev` *(Agent creates PR · Owner merges)*

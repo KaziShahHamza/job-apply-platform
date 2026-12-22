@@ -1,6 +1,6 @@
 # AGENTS.md — Contributor & AI Agent Guidelines
 
-This document defines the architectural invariants, coding standards, git discipline, and strict guardrails for humans and AI agents building the **Job Apply Platform**.
+This document defines the architectural invariants, coding standards, git discipline, and strict guardrails for humans and AI agents building **CareerCompass**.
 
 ---
 

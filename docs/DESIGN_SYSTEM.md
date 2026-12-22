@@ -1,4 +1,4 @@
-# Design System & UI Guidelines — Job Apply Platform
+# Design System & UI Guidelines — CareerCompass
 
 This document defines the modern visual language, **Pure Tailwind CSS (Zero UI Libraries)** standard, **Dark / Light / System** theme architecture, **User-API / Active-Model Attribution** components, and the **Figma PNG-first** implementation workflow.
 

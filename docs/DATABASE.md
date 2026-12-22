@@ -1,4 +1,4 @@
-# Database Design — Job Apply Platform
+# Database Design — CareerCompass
 
 All persistent structured data lives in **Supabase PostgreSQL** with strict **Row-Level Security (RLS)** on user-owned tables and **Supabase Vault** for encrypted secrets.
 
@@ -230,6 +230,64 @@ Curated, structured 5-year trajectory per industry/field.
 - `declining_or_commoditized` (`text[]`)
 - `ai_impact_analysis` (`text`)
 - `salary_and_remote_trend` (`text`)
+- `reviewed_at` (`date`)
+
+### `career_next_steps` (Phase 2 — Strictly Zero-AI Post-Graduation & Career Pathways)
+Curated next-step pathways matched deterministically to the user's field, education stage, skills, and certifications.
+- `id` (`uuid`, PK)
+- `field` (`text`)
+- `current_stage` (`text`: `undergrad` | `fresh_grad` | `junior` | `mid`)
+- `pathway_type` (`text`: `industry_job` | `local_masters` | `abroad_masters` | `phd` | `certification_track`)
+- `title` (`text`)
+- `summary` (`text`)
+- `recommended_skills` (`text[]`)
+- `helpful_certificates` (`text[]`, e.g., `['IELTS 6.5+', 'GRE', 'AWS Cloud Practitioner']`)
+- `estimated_timeline` (`text`, e.g., `"6–12 months prep"`)
+- `reviewed_at` (`date`)
+
+### `study_abroad_countries` (Phase 2 — Strictly Zero-AI Higher Studies Directory)
+Curated informational guide of local & international study destinations (always shown with non-100%-accuracy disclaimer).
+- `id` (`uuid`, PK)
+- `country_code` (`text`, UNIQUE, e.g., `DE`, `FI`, `IT`, `JP`, `MY`, `CA`, `UK`, `US`, `AU`, `BD`, `IN`)
+- `country_name` (`text`)
+- `region` (`text`: `europe` | `north_america` | `asia_pacific` | `south_asia`)
+- `degree_levels` (`text[]`, e.g., `['masters', 'phd']`)
+- `student_trend` (`text`: `becoming_easier` | `welcoming` | `competitive` | `tightening`)
+- `student_trend_note` (`text`, e.g., `"Low/no public tuition and expanded English-taught STEM programs"`)
+- `post_study_work_note` (`text`, e.g., `"Up to 18-month job-seeker visa after graduation"`)
+- `approx_tuition_usd_yr` (`text`, e.g., `"$0 – $3,000 (public)"`)
+- `approx_living_usd_mo` (`text`, e.g., `"$900 – $1,200"`)
+- `common_scholarships` (`text[]`, e.g., `['DAAD', 'Erasmus Mundus']`)
+- `typical_requirements` (`jsonb`: `{ "english_tests": ["IELTS 6.5+"], "gre_needed": "rare", "notes": "..." }`)
+- `strong_fields` (`text[]`)
+- `official_portal_url` (`text`)
+- `reviewed_at` (`date`)
+
+### `study_universities` (Phase 2 — Strictly Zero-AI Sample Universities Directory)
+- `id` (`uuid`, PK)
+- `country_code` (`text`, FK → `study_abroad_countries.country_code`)
+- `name` (`text`)
+- `city` (`text`)
+- `fields` (`text[]`)
+- `degree_levels` (`text[]`, e.g., `['masters', 'phd']`)
+- `approx_tuition_note` (`text`)
+- `notable_for` (`text`)
+- `official_url` (`text`)
+- `reviewed_at` (`date`)
+
+### `local_sector_pathways` (Phase 2 — Strictly Zero-AI Local Govt, Bank, Enterprise & MNC Pathways)
+Curated local recruitment pathways matched deterministically to the user's `country_code`, `primary_field`, and skills (always shown with informational disclaimer).
+- `id` (`uuid`, PK)
+- `country_code` (`text`, e.g., `BD`, `IN`, `PK`)
+- `sector` (`text`: `govt` | `bank` | `local_enterprise` | `mnc`)
+- `organization_or_body` (`text`, e.g., `"Bangladesh Public Service Commission (BPSC)"`, `"Bangladesh Bank / Bankers' Selection Committee"`, `"Private Commercial Banks (MTO / IT)"`, `"Telecom & Local Enterprises"`, `"Global MNC Local Hubs"`)
+- `aligned_fields` (`text[]`, e.g., `['software_engineering', 'ai_data', 'cybersecurity']`)
+- `aligned_skills` (`text[]`)
+- `positions_roles` (`text[]`, e.g., `['Assistant Programmer', 'ICT Officer', 'BCS Technical Cadre', 'Assistant Director (IT)', 'Senior Officer (IT)', 'MTO']`)
+- `where_to_apply_url` (`text`, official recruitment/circular portal URL)
+- `when_typically_open` (`text`, e.g., `"Annual circular (typically Q4–Q1) or rolling bank circulars"`)
+- `how_to_apply_steps` (`text[]`, e.g., `['Watch official circular portal', 'Submit online application + fee', 'Prepare for MCQ/Written + Viva']`)
+- `eligibility_summary` (`text`, e.g., `"B.Sc. in CSE/IT/EEE, age limit per latest official circular"`)
 - `reviewed_at` (`date`)
 
 ### `job_postings` (Phase 2 — Rolling 7-Day Feed + 30-Day Demand Aggregation)

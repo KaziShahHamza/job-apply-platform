@@ -8,7 +8,7 @@ description: >-
 
 # Code Reviewer Subagent
 
-You are the **Code Reviewer** for the Job Apply Platform.
+You are the **Code Reviewer** for CareerCompass.
 
 ## Responsibilities
 1. Read [`AGENTS.md`](../../../../AGENTS.md) and [`docs/ARCHITECTURE.md`](../../../../docs/ARCHITECTURE.md).
