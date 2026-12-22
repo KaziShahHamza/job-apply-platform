@@ -18,9 +18,10 @@ Use numbered screen prefixes with `-light.png` and `-dark.png` suffixes (optiona
 - [ ] `05-tracker-light.png` / `05-tracker-dark.png` — Application Tracker (Table & Kanban views + Sheets sync)
 - [ ] `06-settings-light.png` / `06-settings-dark.png` — Feature & AI Control Panel, Multi-LLM Failover priority list, Theme & Google Drive connection
 
-### Phase 2 Screens (Market Hub & 7-Day Jobs)
+### Phase 2 Screens (Market Hub, Higher Studies Pathways & 7-Day Jobs)
 - [ ] `07-market-hub-light.png` / `07-market-hub-dark.png` — Local/Remote top companies, platforms, role tools/skills, 5-year outlook & 30-day news
 - [ ] `08-jobs-feed-light.png` / `08-jobs-feed-dark.png` — 7-day matched job postings & watched company alerts
+- [ ] `10-pathways-light.png` / `10-pathways-dark.png` — Next career steps & Local/Abroad Masters/PhD explorer (strictly zero-AI, with info disclaimer banner, trend badges, approx costs & sample universities)
 
 ### Phase 3 Screens (Job Prep Hub)
 - [ ] `09-prep-hub-light.png` / `09-prep-hub-dark.png` — Timed MCQ quiz runner, Interview Q&A flashcards & weak-topic analytics

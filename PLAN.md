@@ -65,11 +65,15 @@ Before writing Phase 1 application code:
 
 ---
 
-## Phase 2: Market & Career Hub + 7-Day Job Fetcher & Company Alerts
+## Phase 2: Market & Career Hub, Higher Studies Pathways + 7-Day Job Fetcher & Company Alerts
 
 1. **2.1 Market & Career Hub**: Local & Remote Top Companies (BD/IN/PK + Global Remote), Local & Remote Job Platforms (with country/visa/remote eligibility tags), In-Demand Roles + Current Tools & Skills (30-day frequency counts), **5-Year Field Outlook**, and **Last-30-Days Field News Feed**.
-2. **2.2 7-Day Job Fetcher & Favorite Company Monitor**: Scheduled polling of Greenhouse/Lever/Ashby/Workable + free job APIs/RSS (last 7 days), automatic skill/tool/region tagging, and custom tags on watched companies.
-3. **2.3 Matching Alerts & Notification Digests**: Zero-AI matching (optional BYOK scoring toggle) + in-app bell + Resend/AWS SES daily digests + 1-click `[Open in JD Studio]`.
+2. **2.2 Next Career Step & Higher Studies Explorer (`/pathways` — Strictly Zero-AI Functional Only)**:
+   - Deterministic, non-AI post-graduation roadmap (Industry vs. Local/Abroad Masters & PhD) filtered by the user's field, skills, and certifications.
+   - Curated local & abroad study countries showing international-student trend indicators (`Becoming Easier`, `Welcoming`, `Competitive`, `Tightening`), approximate tuition & monthly living cost ranges, common scholarships (DAAD, Erasmus Mundus, MEXT, Fulbright, etc.), and sample universities with official URLs.
+   - Always displays a prominent **"Informational Guide Only — not 100% accurate; please research & verify on official university and government portals"** disclaimer banner.
+3. **2.3 7-Day Job Fetcher & Favorite Company Monitor**: Scheduled polling of Greenhouse/Lever/Ashby/Workable + free job APIs/RSS (last 7 days), automatic skill/tool/region tagging, and custom tags on watched companies.
+4. **2.4 Matching Alerts & Notification Digests**: Zero-AI matching (optional BYOK scoring toggle) + in-app bell + Resend/AWS SES daily digests + 1-click `[Open in JD Studio]`.
 
 ---
 
