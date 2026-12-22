@@ -1,0 +1,11 @@
+{
+  "name": "design-ui-kit",
+  "displayName": "Design, Figma PNG & Pure Tailwind UI Kit",
+  "version": "1.0.0",
+  "description": "Guides Figma PNG-to-Next.js UI implementation from figma/design/ using pure Tailwind CSS only (zero UI component libraries), enforcing Dark/Light/System tokens, accessibility, and BYOK active-model attribution.",
+  "suggestedPrompts": [
+    "Inspect figma/design/ PNGs and build the matching Next.js screen using pure Tailwind CSS only",
+    "Audit this UI page for Dark/Light/System theme contrast and zero-UI-library compliance",
+    "Verify that every AI button and loading state shows the active model name and user-API reminder"
+  ]
+}

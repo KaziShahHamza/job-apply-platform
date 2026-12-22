@@ -16,14 +16,14 @@ Every change in this project follows **atomic Conventional Commits** on short-li
   - Action: Created initial root commit with `.gitignore` establishing `main` and `dev` locally & on `origin`. Direct commits to `main` are now permanently blocked.
 
 ### PR-01 — Platform Blueprint, CI/Security Workflows & Antigravity Plugins
-- [ ] **`PR-01`** · Status: `In Progress` · `docs/platform-blueprint` → `dev` *(Agent creates PR · Owner merges)*
+- [ ] **`PR-01`** · Status: `PR Open` · `docs/platform-blueprint` → `dev` *(Agent creates PR · Owner merges)*
   - [x] **`0.1`** · `Done` · `docs: add core architecture, database, design system, feature, and plan specs`
     - Files: `README.md`, `AGENTS.md`, `PLAN.md`, `docs/*.md`, `figma/design/README.md`
     - Verify: Markdown links & Mermaid diagrams valid
   - [x] **`0.2`** · `Done` · `chore(git): add local hooks, GitHub CI/security workflows, and PR template`
     - Files: `.githooks/*`, `.github/workflows/*`, `.github/PULL_REQUEST_TEMPLATE.md`
     - Verify: YAML valid + pre-commit hook blocks `main`
-  - [ ] **`0.3`** · `Pending` · `chore(agents): add git-commit, quality-security, and design-ui workspace plugins`
+  - [x] **`0.3`** · `Done` · `chore(agents): add git-commit, quality-security, and design-ui workspace plugins`
     - Files: `.agents/plugins/*`
     - Verify: Valid `plugin.json` / `hooks.json` + hook script test passes
 

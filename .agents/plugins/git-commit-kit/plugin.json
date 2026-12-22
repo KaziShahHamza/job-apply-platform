@@ -1,0 +1,11 @@
+{
+  "name": "git-commit-kit",
+  "displayName": "Git & Commit Workflow Kit",
+  "version": "1.0.0",
+  "description": "Enforces Gitflow-lite branching, blocks direct commits or pushes to main, validates Conventional Commits, and guides atomic commit-by-commit execution.",
+  "suggestedPrompts": [
+    "Prepare the next atomic commit from docs/COMMIT_PLAN.md",
+    "Create a new feature branch off dev for the next milestone",
+    "Review my staged changes and craft a Conventional Commit message"
+  ]
+}
