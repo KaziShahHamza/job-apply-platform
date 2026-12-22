@@ -29,10 +29,11 @@ Every change in this project follows **atomic Conventional Commits** on short-li
 ### PR-01c — One-Time Blueprint Sync to `main`
 - [x] **`PR-01c`** · Status: `Done` (Merged into `main` via GitHub PR #3) · `dev` → `main` *(Agent creates PR · Owner merges)*
 
-### PR-01d — Next Career Step & Higher Studies Explorer Spec (Zero-AI Only)
+### PR-01d — CareerCompass Branding, Next Career Step, Local Govt/Bank/MNC & Higher Studies Spec
 - [ ] **`PR-01d`** · Status: `PR Open` · `docs/higher-studies-next-steps` → `dev` *(Agent creates PR · Owner merges)*
   - [x] **`0.3c`** · `Done` · `docs(pathways): add zero-AI next career step and higher studies explorer specs`
-    - Files: `README.md`, `PLAN.md`, `docs/DATABASE.md`, `docs/FEATURES_AND_UX.md`, `docs/PAGES_AND_TECH_MAP.md`, `figma/design/README.md`, `docs/COMMIT_PLAN.md`
+  - [x] **`0.3d`** · `Done` · `docs(brand): name the platform CareerCompass across docs and workspace agents`
+  - [x] **`0.3e`** · `Done` · `docs(pathways): add zero-AI local govt, bank, enterprise, and MNC job pathways`
 
 ### PR-02 — Phase 1 Visual Designs (Figma PNGs)
 - [ ] **`PR-02`** · Status: `Pending` · `docs/figma-designs` → `dev` *(Agent creates PR · Owner merges)*

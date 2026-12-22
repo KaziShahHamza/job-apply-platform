@@ -275,6 +275,21 @@ Curated informational guide of local & international study destinations (always 
 - `official_url` (`text`)
 - `reviewed_at` (`date`)
 
+### `local_sector_pathways` (Phase 2 — Strictly Zero-AI Local Govt, Bank, Enterprise & MNC Pathways)
+Curated local recruitment pathways matched deterministically to the user's `country_code`, `primary_field`, and skills (always shown with informational disclaimer).
+- `id` (`uuid`, PK)
+- `country_code` (`text`, e.g., `BD`, `IN`, `PK`)
+- `sector` (`text`: `govt` | `bank` | `local_enterprise` | `mnc`)
+- `organization_or_body` (`text`, e.g., `"Bangladesh Public Service Commission (BPSC)"`, `"Bangladesh Bank / Bankers' Selection Committee"`, `"Private Commercial Banks (MTO / IT)"`, `"Telecom & Local Enterprises"`, `"Global MNC Local Hubs"`)
+- `aligned_fields` (`text[]`, e.g., `['software_engineering', 'ai_data', 'cybersecurity']`)
+- `aligned_skills` (`text[]`)
+- `positions_roles` (`text[]`, e.g., `['Assistant Programmer', 'ICT Officer', 'BCS Technical Cadre', 'Assistant Director (IT)', 'Senior Officer (IT)', 'MTO']`)
+- `where_to_apply_url` (`text`, official recruitment/circular portal URL)
+- `when_typically_open` (`text`, e.g., `"Annual circular (typically Q4–Q1) or rolling bank circulars"`)
+- `how_to_apply_steps` (`text[]`, e.g., `['Watch official circular portal', 'Submit online application + fee', 'Prepare for MCQ/Written + Viva']`)
+- `eligibility_summary` (`text`, e.g., `"B.Sc. in CSE/IT/EEE, age limit per latest official circular"`)
+- `reviewed_at` (`date`)
+
 ### `job_postings` (Phase 2 — Rolling 7-Day Feed + 30-Day Demand Aggregation)
 - `id` (`uuid`, PK)
 - `external_hash` (`text`, UNIQUE — prevents duplicates across polls)

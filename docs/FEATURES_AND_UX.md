@@ -118,15 +118,20 @@ Users can attach and filter by lightweight custom **tags** across the platform:
 
 ---
 
-## 7. Next Career Step & Higher Studies Explorer (Phase 2 — Strictly Zero-AI Only)
+## 7. Next Career Step, Local Govt/Bank/MNC & Higher Studies Explorer (Phase 2 — Strictly Zero-AI Only)
 
 This entire module is **100% functional with zero AI calls** (no LLM buttons, no AI hallucinations).
 
 - **Mandatory Top Disclaimer Banner (Always Visible)**:
-  > *"Basic Informational Guide Only — Tuition ranges, visa policies, scholarship eligibility, and university requirements change frequently and are NOT guaranteed to be 100% accurate. Use this as a starting roadmap and always verify directly on official university and government immigration portals."*
+  > *"Basic Informational Guide Only — Tuition ranges, visa policies, government/bank circular dates, age limits, scholarship eligibility, and university requirements change frequently and are NOT guaranteed to be 100% accurate. Use this as a starting roadmap and always verify directly on official government, bank, university, and immigration portals."*
 - **1. Your Next Career Step**:
-  - Deterministically maps the user's current stage (`Undergrad` / `Fresh Grad` / `Junior` / `Mid`), `primary_field`, skills, and certificates to structured next-step tracks: Industry Job, Local Masters, Abroad Masters, PhD, or Targeted Certifications.
-- **2. Abroad & Local Higher Studies Explorer (Masters & PhD)**:
+  - Deterministically maps the user's current stage (`Undergrad` / `Fresh Grad` / `Junior` / `Mid`), `country_code`, `primary_field`, skills, and certificates to structured next-step tracks: Industry Job, Local Govt / Bank / Enterprise / MNC, Local Masters, Abroad Masters, PhD, or Targeted Certifications.
+- **2. Local Govt, Bank, Local Enterprise & MNC Pathways (Tabs by Sector)**:
+  - Automatically checks if the user's degree/field/skills align with local public & corporate tracks in their country (starting with BD, IN, PK):
+    - **Local Government Jobs**: Lists aligned government positions, cadres, and sections (e.g., BCS Technical/General Cadre, ICT Division / BCC Assistant Programmer, Ministry IT Officer, Teletalk portals; UPSC/NIC/PSU in India) with **where, when, and how to apply**, typical exam stages (MCQ → Written → Viva), and official circular portal links.
+    - **Bank Jobs (Public & Private)**: Lists aligned positions (e.g., Bangladesh Bank AD/IT, BSC Senior Officer/Assistant Programmer, Private Bank MTO/Software/Cybersecurity; IBPS/SBI/RBI in India) with **where, when, and how to apply** and typical recruitment cycles.
+    - **Local Enterprises & MNCs**: Curated local conglomerates, telecoms, fintechs, and multinational hubs hiring in the user's field (entry roles, MTO/Graduate Trainee tracks, typical hiring windows, and official career links).
+- **3. Abroad & Local Higher Studies Explorer (Masters & PhD)**:
   - Filter by degree (`Masters` / `PhD`), budget range, field, and **International Student Trend** (`Becoming Easier`, `Welcoming`, `Competitive`, `Tightening`).
   - Country cards show: trend badge + note, post-study work visa overview, **approximate annual tuition & monthly living cost**, common scholarships (e.g., DAAD, Erasmus Mundus, MEXT, Fulbright, CSC), typical certificate/test expectations (IELTS/TOEFL, GRE, publications), and **"Matches your profile"** deterministic highlights based on the user's `userdata.md` skills & certifications.
   - Expandable **Sample Universities** list per country & field with direct links to official university admissions pages and government study portals, plus a `"Last Reviewed"` date badge on every card.
