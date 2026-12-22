@@ -82,18 +82,22 @@ Tracks provider switches so users can inspect why a failover happened (never sto
 - `created_at` (`timestamptz`)
 
 ### `master_cvs`
-Structured JSON representation of the user's master CV(s).
+Structured JSON and portable `userdata.md` representation of the user's master CV(s).
 - `id` (`uuid`, PK)
 - `user_id` (`uuid`, FK)
 - `title` (`text`, e.g., `"Backend Engineer Master CV"`)
 - `is_primary` (`boolean`)
+- `import_source` (`text`: `userdata_md` | `manual` | `pdf_upload` | `docx_upload`)
 - `cv_json` (`jsonb` — canonical schema: `basics`, `summary`, `experience[]`, `projects[]`, `education[]`, `skills[]`, `certifications[]`, `languages[]`)
+- `userdata_md_text` (`text`, nullable — synced canonical `userdata.md` Markdown snapshot for round-trip editing & download)
+- `tags` (`text[]`, default `'{}'` — e.g., `['fullstack', 'remote-ready', 'python']`)
 - `photo_drive_file_id` (`text`, nullable)
 - `source_cv_drive_file_id` (`text`, nullable)
+- `userdata_md_drive_file_id` (`text`, nullable)
 - `updated_at` (`timestamptz`)
 
 ### `applications`
-Application tracker rows (powers both Table View, Kanban Board, and Google Sheets Sync).
+Application tracker rows (powers Table View, Kanban Board, Tag Filtering, and Google Sheets Sync).
 - `id` (`uuid`, PK)
 - `user_id` (`uuid`, FK)
 - `company_id` (`uuid`, nullable, FK → `companies.id`)
@@ -103,6 +107,7 @@ Application tracker rows (powers both Table View, Kanban Board, and Google Sheet
 - `jd_text` (`text`)
 - `location_type` (`text`: `remote` | `hybrid` | `onsite`)
 - `status` (`text`: `saved` | `applied` | `interview` | `offer` | `rejected`)
+- `tags` (`text[]`, default `'{}'` — user-defined tags e.g., `['priority', 'referral', 'dream-company', 'apac-remote']`)
 - `instant_match_score` (`smallint`, 0–100)
 - `instant_match_details` (`jsonb`: matched skills, missing skills, eligibility flags)
 - `ai_match_details` (`jsonb`, nullable)
@@ -136,6 +141,7 @@ Favorite companies monitored for new postings (Phase 2).
 - `ats_type` (`text`: `greenhouse` | `lever` | `ashby` | `workable` | `custom`)
 - `board_slug_or_url` (`text`)
 - `role_keywords` (`text[]`)
+- `tags` (`text[]`, default `'{}'` — e.g., `['dream', 'bd-local', 'eu-visa']`)
 - `is_active` (`boolean`, default `true`)
 - `created_at` (`timestamptz`)
 
@@ -157,7 +163,7 @@ Tracks Job Prep Hub quizzes, timed scores, and weak-topic analytics.
 - `quiz_answers`: `id`, `attempt_id` (FK), `question_id` (nullable FK → `prep_questions.id`), `custom_question_json` (nullable, for JD-generated quizzes), `selected_option`, `written_answer`, `is_correct`, `ai_feedback_json` (nullable).
 
 ### `user_qa_bookmarks` (Phase 3)
-- `user_id` (`uuid`), `question_id` (`uuid`, FK → `prep_questions.id`), `status` (`bookmarked` | `to_review` | `confident`), `updated_at`.
+- `user_id` (`uuid`), `question_id` (`uuid`, FK → `prep_questions.id`), `status` (`bookmarked` | `to_review` | `confident`), `tags` (`text[]`, default `'{}'`), `updated_at`.
 
 ---
 
@@ -270,7 +276,7 @@ Curated, structured 5-year trajectory per industry/field.
 
 ## 4. Key Indexes & Maintenance
 
-- GIN indexes on array columns: `job_postings(extracted_skills)`, `job_postings(region_eligibility)`, `field_news_items(fields)`, `prep_questions(skills)`.
+- GIN indexes on array columns: `master_cvs(tags)`, `applications(tags)`, `watched_companies(tags)`, `job_postings(extracted_skills)`, `job_postings(region_eligibility)`, `field_news_items(fields)`, `prep_questions(skills)`.
 - B-Tree indexes on `job_postings(posted_at DESC)` and `field_news_items(published_at DESC)` for fast 7-day and 30-day window queries.
 - `pg_cron` retention cleanup:
   - Archive/prune `job_postings` older than 30 days (keep 7 days active in job feed, 30 days for skill-demand stats).
